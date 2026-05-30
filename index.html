@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Diary, Part VI</title>
+  <script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f0ece4;
+      --text: #1a1200;
+      --muted: #5a4a30;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes pagePulse {
+      0%   { background-color: #f0ece4; }
+      50%  { background-color: #e2d9cc; }
+      100% { background-color: #f0ece4; }
+    }
+
+    @keyframes dateSwirl {
+      0%   { transform: rotate(3deg); }
+      15%  { transform: rotate(-12deg); }
+      32%  { transform: rotate(8deg); }
+      48%  { transform: rotate(-5deg); }
+      63%  { transform: rotate(14deg); }
+      78%  { transform: rotate(-9deg); }
+      90%  { transform: rotate(6deg); }
+      100% { transform: rotate(3deg); }
+    }
+
+    @keyframes sentenceSwirl {
+      0%   { transform: rotate(-6deg); }
+      13%  { transform: rotate(13deg); }
+      27%  { transform: rotate(-10deg); }
+      42%  { transform: rotate(7deg); }
+      58%  { transform: rotate(-14deg); }
+      71%  { transform: rotate(5deg); }
+      85%  { transform: rotate(-8deg); }
+      100% { transform: rotate(-6deg); }
+    }
+
+    /* Per-letter animations — 20 variants */
+    @keyframes l1  { 0%{opacity:.9;font-size:1.1em}  40%{opacity:.3;font-size:.8em}  70%{opacity:.8;font-size:1.2em}  100%{opacity:.9;font-size:1.1em} }
+    @keyframes l2  { 0%{opacity:.5;font-size:.9em}   35%{opacity:1;font-size:1.3em}  65%{opacity:.4;font-size:.85em} 100%{opacity:.5;font-size:.9em} }
+    @keyframes l3  { 0%{opacity:.7;font-size:1em}    45%{opacity:.2;font-size:1.4em} 75%{opacity:.9;font-size:.9em}  100%{opacity:.7;font-size:1em} }
+    @keyframes l4  { 0%{opacity:.4;font-size:1.2em}  30%{opacity:.8;font-size:.8em}  60%{opacity:.3;font-size:1.1em} 100%{opacity:.4;font-size:1.2em} }
+    @keyframes l5  { 0%{opacity:1;font-size:.85em}   42%{opacity:.4;font-size:1.3em} 72%{opacity:.7;font-size:.9em}  100%{opacity:1;font-size:.85em} }
+    @keyframes l6  { 0%{opacity:.6;font-size:1.15em} 38%{opacity:.9;font-size:.75em} 68%{opacity:.2;font-size:1.2em} 100%{opacity:.6;font-size:1.15em} }
+    @keyframes l7  { 0%{opacity:.8;font-size:.95em}  25%{opacity:.3;font-size:1.35em}55%{opacity:.7;font-size:.8em}  100%{opacity:.8;font-size:.95em} }
+    @keyframes l8  { 0%{opacity:.3;font-size:1.1em}  48%{opacity:.9;font-size:.85em} 78%{opacity:.5;font-size:1.25em}100%{opacity:.3;font-size:1.1em} }
+    @keyframes l9  { 0%{opacity:.9;font-size:.8em}   33%{opacity:.4;font-size:1.2em} 62%{opacity:.8;font-size:.9em}  100%{opacity:.9;font-size:.8em} }
+    @keyframes l10 { 0%{opacity:.5;font-size:1.3em}  44%{opacity:.7;font-size:.8em}  74%{opacity:.3;font-size:1.1em} 100%{opacity:.5;font-size:1.3em} }
+    @keyframes l11 { 0%{opacity:.7;font-size:.9em}   28%{opacity:.2;font-size:1.4em} 58%{opacity:.6;font-size:.85em} 100%{opacity:.7;font-size:.9em} }
+    @keyframes l12 { 0%{opacity:.4;font-size:1.1em}  52%{opacity:.8;font-size:.75em} 80%{opacity:.4;font-size:1.2em} 100%{opacity:.4;font-size:1.1em} }
+    @keyframes l13 { 0%{opacity:.8;font-size:.85em}  37%{opacity:.5;font-size:1.3em} 67%{opacity:.9;font-size:.9em}  100%{opacity:.8;font-size:.85em} }
+    @keyframes l14 { 0%{opacity:.2;font-size:1.2em}  46%{opacity:.7;font-size:.8em}  76%{opacity:.3;font-size:1.15em}100%{opacity:.2;font-size:1.2em} }
+    @keyframes l15 { 0%{opacity:.6;font-size:1em}    32%{opacity:.9;font-size:.85em} 62%{opacity:.2;font-size:1.3em} 100%{opacity:.6;font-size:1em} }
+    @keyframes l16 { 0%{opacity:.9;font-size:.9em}   41%{opacity:.3;font-size:1.2em} 71%{opacity:.8;font-size:.8em}  100%{opacity:.9;font-size:.9em} }
+    @keyframes l17 { 0%{opacity:.3;font-size:1.3em}  29%{opacity:.7;font-size:.85em} 59%{opacity:.4;font-size:1.1em} 100%{opacity:.3;font-size:1.3em} }
+    @keyframes l18 { 0%{opacity:.7;font-size:.8em}   50%{opacity:.2;font-size:1.4em} 80%{opacity:.6;font-size:.9em}  100%{opacity:.7;font-size:.8em} }
+    @keyframes l19 { 0%{opacity:.5;font-size:1.1em}  36%{opacity:.8;font-size:.75em} 66%{opacity:.3;font-size:1.2em} 100%{opacity:.5;font-size:1.1em} }
+    @keyframes l20 { 0%{opacity:1;font-size:.9em}    43%{opacity:.4;font-size:1.35em}73%{opacity:.9;font-size:.85em} 100%{opacity:1;font-size:.9em} }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 26px;
+      line-height: 1.75;
+      min-height: 100vh;
+      animation: pagePulse 10s ease-in-out infinite;
+    }
+
+    .container {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 72px 32px 100px;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+      animation-fill-mode: forwards;
+      animation-delay: 0.4s;
+      position: relative;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .title {
+      font-size: clamp(2.2rem, 4.8vw, 3.2rem);
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: var(--text);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .cast-name {
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--text);
+      opacity: 0.7;
+      letter-spacing: 0.04em;
+    }
+
+    .stage {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 1em;
+      margin-bottom: 52px;
+      line-height: 1.7;
+    }
+
+    /* Both lines positioned absolutely to allow overlap */
+    .text-field {
+      position: relative;
+      height: 180px;
+      margin-bottom: 60px;
+    }
+
+    .date-wrapper {
+      position: absolute;
+      top: 40px;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+
+    .monologue-wrapper {
+      position: absolute;
+      top: 90px;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+
+    .date {
+      display: inline-block;
+      transform-origin: center center;
+      animation: dateSwirl 33s ease-in-out 0.5s infinite;
+      white-space: nowrap;
+    }
+
+    .monologue {
+      display: inline-block;
+      transform-origin: center center;
+      animation: sentenceSwirl 42s ease-in-out 0s infinite;
+      white-space: nowrap;
+    }
+
+    /* Assign letter animations — cycling through l1-l20 */
+    .l1  { display:inline; animation: l1  9.3s ease-in-out infinite; }
+    .l2  { display:inline; animation: l2  12.9s ease-in-out 0.2s infinite; }
+    .l3  { display:inline; animation: l3  11.1s ease-in-out 0.5s infinite; }
+    .l4  { display:inline; animation: l4  15.3s ease-in-out 0.1s infinite; }
+    .l5  { display:inline; animation: l5  10.2s ease-in-out 0.8s infinite; }
+    .l6  { display:inline; animation: l6  14.4s ease-in-out 0.3s infinite; }
+    .l7  { display:inline; animation: l7  11.7s ease-in-out 0.6s infinite; }
+    .l8  { display:inline; animation: l8  12.6s ease-in-out 0.4s infinite; }
+    .l9  { display:inline; animation: l9  15.9s ease-in-out 0.7s infinite; }
+    .l10 { display:inline; animation: l10 10.8s ease-in-out 0.9s infinite; }
+    .l11 { display:inline; animation: l11 13.5s ease-in-out 0.2s infinite; }
+    .l12 { display:inline; animation: l12 11.4s ease-in-out 0.5s infinite; }
+    .l13 { display:inline; animation: l13 15.0s ease-in-out 0.1s infinite; }
+    .l14 { display:inline; animation: l14 9.9s ease-in-out 0.8s infinite; }
+    .l15 { display:inline; animation: l15 13.8s ease-in-out 0.3s infinite; }
+    .l16 { display:inline; animation: l16 10.5s ease-in-out 0.6s infinite; }
+    .l17 { display:inline; animation: l17 14.7s ease-in-out 0.4s infinite; }
+    .l18 { display:inline; animation: l18 9.6s ease-in-out 0.7s infinite; }
+    .l19 { display:inline; animation: l19 13.2s ease-in-out 0.9s infinite; }
+    .l20 { display:inline; animation: l20 15.6s ease-in-out 0.2s infinite; }
+
+    .signature {
+      text-align: center;
+      margin-top: 60px;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+    }
+
+    .signature a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.3s ease;
+    }
+
+    .signature a:hover { color: var(--text); }
+
+    @media (max-width: 600px) {
+      body { font-size: 20px; }
+      .container { padding: 52px 20px 80px; }
+      .text-field { height: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <div class="title">The Diary, Part VI</div>
+      <div class="cast-name">The First Student</div>
+    </div>
+
+    <p class="stage">(The room of the First and the New Student. Late at night. The First Student sits at the desk, alone.)</p>
+
+    <div class="text-field">
+      <div class="date-wrapper">
+        <div class="date"><span class="l1">S</span><span class="l2">a</span><span class="l3">t</span><span class="l4">u</span><span class="l5">r</span><span class="l6">d</span><span class="l7">a</span><span class="l8">y</span><span class="l9">,</span> <span class="l10">t</span><span class="l11">h</span><span class="l12">e</span><span class="l13">&mdash;</span></div>
+      </div>
+      <div class="monologue-wrapper">
+        <div class="monologue"><span class="l14">W</span><span class="l15">e</span> <span class="l16">a</span><span class="l17">g</span><span class="l18">r</span><span class="l19">e</span><span class="l20">e</span><span class="l1">d</span> <span class="l2">t</span><span class="l3">o</span> <span class="l4">d</span><span class="l5">o</span> <span class="l6">t</span><span class="l7">h</span><span class="l8">e</span> <span class="l9">d</span><span class="l10">e</span><span class="l11">e</span><span class="l12">d</span> <span class="l13">t</span><span class="l14">o</span><span class="l15">m</span><span class="l16">o</span><span class="l17">r</span><span class="l18">r</span><span class="l19">o</span><span class="l20">w</span> <span class="l1">n</span><span class="l2">i</span><span class="l3">g</span><span class="l4">h</span><span class="l5">t</span><span class="l6">.</span> <span class="l7">I</span><span class="l8">'</span><span class="l9">m</span> <span class="l10">t</span><span class="l11">r</span><span class="l12">e</span><span class="l13">m</span><span class="l14">b</span><span class="l15">l</span><span class="l16">i</span><span class="l17">n</span><span class="l18">g</span><span class="l19">.</span></div>
+      </div>
+    </div>
+
+    <div class="signature">
+      <a href="https://steffenhuck.github.io/">steffen huck</a>
+    </div>
+
+  </div>
+</body>
+</html>
